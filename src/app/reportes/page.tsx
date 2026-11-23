@@ -1,5 +1,4 @@
-import DashboardLayout from "@/components/layout/DashboardLayout";
-
-export default function ReportesPage() {
-  return <DashboardLayout><h1>Reportes</h1></DashboardLayout>;
+import Stockroom from "@/components/Stockroom";
+export default function Page() {
+  return <Stockroom />;
 }

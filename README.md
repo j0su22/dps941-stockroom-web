@@ -1,8 +1,6 @@
-# STOCKROOM
+# Stockroom web · Grupo Dtech
 
-Sistema web para la gestión y trazabilidad de inventario de **Grupo Dtech**, desarrollado como proyecto de la asignatura **Diseño y Programación de Software Multiplataforma (DPS941)**.
-
-STOCKROOM busca centralizar el control de equipos, materiales, movimientos y proyectos, permitiendo conocer existencias, ubicaciones y el historial de los recursos utilizados por la organización.
+Aplicación React + Next.js para administrar inventario y proyectos, integrada con la aplicación React Native mediante Firebase Authentication y Firestore compartido.
 
 ## Integrantes
 
@@ -11,284 +9,55 @@ STOCKROOM busca centralizar el control de equipos, materiales, movimientos y pro
 | CA242249 | Josué David Cortez Aguilar |
 | DE232708 | Rogers Daniel Deleón Escobar |
 
-## Problema
+## Funciones
 
-Grupo Dtech administra materiales, equipos tecnológicos y activos utilizados en diferentes proyectos.
-
-La falta de una plataforma centralizada dificulta conocer de forma rápida:
-
-- Existencias disponibles.
-- Ubicación actual de los equipos.
-- Equipos asignados a proyectos.
-- Entradas, salidas, devoluciones y traslados.
-- Historial y trazabilidad de los recursos.
-- Equipos con existencias por debajo del mínimo.
-
-STOCKROOM propone centralizar esta información mediante una solución web que posteriormente pueda integrarse con una aplicación móvil para personal técnico.
-
-## Tecnologías utilizadas
-
-- React
-- Next.js
-- TypeScript
-- Tailwind CSS
-- Context API
-- API REST
-- JSON Server
-- Git
-- GitHub
-- Vercel
-- Figma
-
-## Funcionalidades actuales
-
-### Panel general
-
-Dashboard con información resumida del sistema, indicadores, movimientos y alertas.
-
-### Inventario
-
-- Consulta de equipos y materiales.
-- Búsqueda y filtrado.
-- Visualización de existencias.
-- Identificación de equipos con stock bajo.
-- Consulta del estado y ubicación del equipo.
-- Acceso al detalle individual.
-
-### Detalle y trazabilidad
-
-Permite consultar información como:
-
-- Código interno.
-- Marca y modelo.
-- Número de serie.
-- Dirección MAC.
-- Ubicación.
-- Responsable.
-- Proveedor.
-- Garantía.
-- Existencias.
-- Stock mínimo.
-- Valor unitario.
-- Historial de movimientos.
-
-### Movimientos
-
-Registro y consulta de:
-
-- Entradas.
-- Salidas.
-- Devoluciones.
-- Traslados.
-
-El módulo incorpora reglas de negocio para actualizar las existencias y ubicación de los equipos según el movimiento realizado.
-
-También incluye validaciones como:
-
-- Cantidad mayor que cero.
-- Prevención de salidas con stock insuficiente.
-- Destino obligatorio cuando corresponde.
-- Prevención de traslados hacia la misma ubicación actual.
-- Actualización automática del historial de trazabilidad.
-
-### Proyectos
-
-- Listado de proyectos.
-- Búsqueda y filtros.
-- Consulta del estado y avance.
-- Detalle del proyecto.
-- Visualización de equipos asignados.
-- Información del equipo de trabajo.
-
-### Reportes
-
-Interfaz para consulta de indicadores y reportes relacionados con inventario, proyectos y movimientos.
-
-### Usuarios y permisos
-
-Interfaz para consulta de usuarios, roles y permisos asociados al sistema.
-
-> Algunos módulos se encuentran en proceso de integración completa con la API REST.
-
-## Arquitectura
-
-El proyecto busca mantener separación de responsabilidades entre interfaz, lógica y acceso a datos.
-
-```text
-src/
-├── app/          # Rutas y páginas de Next.js
-├── components/   # Componentes reutilizables de interfaz
-├── context/      # Estado global y lógica compartida
-├── data/         # Datos auxiliares y mocks temporales
-├── hooks/        # Hooks personalizados
-├── services/     # Comunicación con API REST
-├── types/        # Interfaces y tipos TypeScript
-└── utils/        # Funciones auxiliares
-```
-
-El flujo utilizado en los módulos integrados con REST sigue principalmente:
-
-```text
-Interfaz → Context/Lógica → Service → API REST → db.json
-```
-
-## API REST
-
-Durante el avance web se utiliza **JSON Server** como API REST para persistir información durante el desarrollo.
-
-Actualmente los módulos de inventario y movimientos utilizan endpoints REST.
-
-Ejemplos:
-
-```text
-GET    /equipment
-GET    /equipment/:id
-PATCH  /equipment/:id
-
-GET    /movements
-POST   /movements
-```
+Correo/Google, registro técnico, recuperación y cambio de contraseña, sesión persistente, inventario y detalle, alta de referencias, entradas y traslados, salidas, instalación con evidencia, devolución buena o a cuarentena, proyectos y técnicos, historial, alertas, reportes con gráfica y exportación CSV. Los reportes y las gráficas usan datos reales de Firestore y respetan el filtrado visual de la cuenta.
 
 ## Instalación
 
-### 1. Clonar el repositorio
+Node 22.13.1 o superior y npm 10 o compatible con el lockfile.
 
-```bash
-git clone https://github.com/j0su22/dps941-stockroom-web
+```powershell
+npm ci
+Copy-Item .env.example .env.local
 ```
 
-### 2. Entrar al proyecto
+Completar las variables NEXT_PUBLIC_FIREBASE_* con la configuración de la app web del proyecto stockroom-dps. Mantener NEXT_PUBLIC_EMULATOR_HOST vacío para el proyecto real. No colocar claves de cuenta de servicio ni contraseñas en estas variables.
 
-```bash
-cd dps941-stockroom-web
-```
-
-### 3. Instalar dependencias
-
-```bash
-npm install
-```
-
-### 4. Ejecutar la API REST
-
-En una terminal:
-
-```bash
-npx json-server db.json --port 3001
-```
-
-La API estará disponible en:
-
-```text
-http://localhost:3001
-```
-
-### 5. Ejecutar Next.js
-
-En otra terminal:
-
-```bash
+```powershell
+npm run check
+npm run lint
 npm run dev
 ```
 
-Abrir:
+Abrir http://localhost:3000. No ejecutar JSON Server: el acceso a datos utiliza Firestore. Las credenciales de las cuentas existentes se conservan; el registro crea técnicos.
 
-```text
-http://localhost:3000
-```
+## Firebase y Vercel
 
-La ruta principal redirige al panel general del sistema.
+1. Publicar firestore.rules desde la consola Firestore o con `npx firebase-tools deploy --only firestore:rules --project stockroom-dps`. Las reglas son idénticas a las del móvil.
+2. Confirmar correo/contraseña y Google habilitados en Authentication.
+3. Agregar localhost y el dominio final de Vercel a Authentication → Configuración → Dominios autorizados. Si OAuth está en pruebas, autorizar los correos que participarán.
+4. Importar este repositorio en Vercel como Next.js. Configurar las mismas variables NEXT_PUBLIC_FIREBASE_* antes de compilar. No establecer EMULATOR_HOST en Vercel.
+5. Comando de compilación: npm run build. Confirmar el despliegue y probar correo/Google desde el dominio público. No requiere Firebase Blaze.
 
-## Variables de entorno
+Los cambios de variables públicas requieren recompilar la web. No hay claves administrativas dentro del proyecto.
 
-La aplicación utiliza la variable:
+## Documentación
 
-```env
-NEXT_PUBLIC_API_URL=http://localhost:3001
-```
+- [Arquitectura y permisos](docs/ARQUITECTURA.md)
+- [Prueba compartida web/móvil](docs/PRUEBA_INTEGRACION.md)
+- [Resultados de validación](docs/VALIDACION.md)
+- [Aplicación móvil](https://github.com/j0su22/dps941-stockroom-mobile)
 
-Si no se define, durante el desarrollo se utiliza `http://localhost:3001` como dirección predeterminada.
+## Mockups de referencia
 
-## Flujo de inventario
+[Prototipo web de Etapa 1](docs/mockups/stockroom-web.html). Descargar el HTML para visualizarlo localmente. Las pantallas mantienen la identidad azul/amarillo, navegación y organización de inventario/proyectos.
 
-El sistema está diseñado alrededor del siguiente flujo operativo:
+![Login de referencia](docs/mockups/01-login.png)
+![Inicio de referencia](docs/mockups/02-inicio.png)
 
-```text
-Compra
-   ↓
-Ingreso a inventario
-   ↓
-Traslado
-   ↓
-Asignación a proyecto
-   ↓
-Entrega de material/equipo
-   ↓
-Instalación o devolución
-   ↓
-Histórico y trazabilidad
-```
+## Colaboración y licencia
 
-## Modelo de movimientos
+Cada integrante trabaja en una rama propia y conserva sus commits. Los cambios se integran por pull request. La pertenencia como colaborador se administra en GitHub.
 
-Los movimientos modifican el estado del inventario de acuerdo con su tipo:
-
-| Movimiento | Efecto |
-| --- | --- |
-| Entrada | Incrementa existencias |
-| Salida | Reduce existencias |
-| Devolución | Incrementa existencias |
-| Traslado | Modifica la ubicación |
-
-Cada movimiento genera información que puede utilizarse para reconstruir la trazabilidad del equipo.
-
-## Diseño UX/UI
-
-Las interfaces fueron desarrolladas tomando como referencia los mockups elaborados en **Figma** durante la etapa de análisis y diseño.
-
-La aplicación utiliza un layout común compuesto por:
-
-- Sidebar de navegación.
-- Header.
-- Panel general.
-- Inventario.
-- Movimientos.
-- Proyectos.
-- Reportes.
-- Usuarios y permisos.
-
-## Control de versiones
-
-El proyecto utiliza Git y GitHub para el trabajo colaborativo.
-
-Flujo principal:
-
-```text
-feature/*
-     ↓
-development
-     ↓
-release
-     ↓
-main
-```
-
-Las funcionalidades se desarrollan inicialmente en ramas independientes y posteriormente se integran en las ramas correspondientes.
-
-## Estado del proyecto
-
-Proyecto actualmente en desarrollo para el avance web de DPS941.
-
-Entre las tareas pendientes se encuentran la integración completa de los módulos restantes con la API REST, autenticación y autorización por roles, mejoras de validación y manejo de errores, y preparación del despliegue público.
-
-## Despliegue
-
-El despliegue web se realizaró mediante **Vercel**.
-
-Enlace: [Stockroom Vercel WEB](https://dps941-stockroom-mjgtbl1ic-j0su22s-projects.vercel.app/dashboard)
-
-## Proyecto académico
-
-**Asignatura:** Diseño y Programación de Software Multiplataforma  
-**Código:** DPS941  
-**Proyecto:** STOCKROOM – Sistema de gestión de inventario para Grupo Dtech
+[CC BY-NC-SA 4.0](LICENSE). Dependencias de terceros bajo sus licencias respectivas.

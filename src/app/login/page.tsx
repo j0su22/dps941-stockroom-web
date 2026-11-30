@@ -1,9 +1,4 @@
-export default function LoginPage() {
-  return (
-    <main>
-      <h1>STOCKROOM</h1>
-      <p>Inicio de sesión</p>
-      {/* TODO: implementar formulario, validaciones y autenticación */}
-    </main>
-  );
+import Stockroom from "@/components/Stockroom";
+export default function Page() {
+  return <Stockroom />;
 }
